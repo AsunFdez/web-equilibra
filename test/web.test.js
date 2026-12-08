@@ -120,6 +120,10 @@ function createBrowserEnvironment() {
   const demoIncome = createElement();
   const demoExpenses = createElement();
   const currentYear = createElement();
+  const testerForm = createElement();
+  const testerEmail = createElement();
+  testerEmail.value = 'persona@gmail.com';
+  const testerStatus = createElement();
 
   const bars = Array.from(
     { length: 5 },
@@ -135,6 +139,9 @@ function createBrowserEnvironment() {
     ['#demo-income', demoIncome],
     ['#demo-expenses', demoExpenses],
     ['#current-year', currentYear],
+    ['#tester-request-form', testerForm],
+    ['#tester-email', testerEmail],
+    ['#tester-request-status', testerStatus],
   ]);
 
   const documentListeners = new Map();
@@ -177,6 +184,7 @@ function createBrowserEnvironment() {
 
   const window = {
     innerWidth: 1024,
+    location: { href: '' },
 
     addEventListener(eventName, callback) {
       if (!windowListeners.has(eventName)) {
@@ -208,6 +216,9 @@ function createBrowserEnvironment() {
     demoIncome,
     demoExpenses,
     currentYear,
+    testerForm,
+    testerEmail,
+    testerStatus,
     bars,
   };
 }
@@ -227,6 +238,7 @@ test('la página contiene sus secciones principales y carga script.js', () => {
     'bienestar',
     'demos',
     'manual',
+    'prueba',
   ]) {
     assert.match(
       html,
@@ -234,6 +246,27 @@ test('la página contiene sus secciones principales y carga script.js', () => {
       `Debe existir la sección #${sectionId}`
     );
   }
+});
+
+test('la sección de prueba enlaza el APK y solicita una cuenta Gmail', () => {
+  const apkPath = 'assets/APK/app-release.apk';
+
+  assert.equal(fs.existsSync(path.join(ROOT, apkPath)), true);
+  assert.match(
+    html,
+    new RegExp(`href="${apkPath}" download="EquilibraApp\\.apk"`),
+    'El enlace debe descargar el APK con el nombre EquilibraApp.apk'
+  );
+  assert.match(html, /Android 8\.0 \(Oreo\) o superior/);
+  assert.match(html, /Instalar apps desconocidas/);
+  assert.match(html, /id="tester-email"[^>]*type="email"[^>]*required/);
+  assert.ok(html.includes('pattern="[A-Za-z0-9._%+-]+@gmail\\.com"'));
+  assert.match(html, /id="tester-request-status" aria-live="polite"/);
+  assert.match(html, /href="politica-privacidad\.html">política de privacidad/);
+  assert.match(
+    fs.readFileSync(path.join(ROOT, 'politica-privacidad.html'), 'utf8'),
+    /inclusión en la lista de testers de Google Play/
+  );
 });
 
 test('el manual de usuario está publicado y enlazado desde la página', () => {
@@ -447,4 +480,23 @@ test('el año del pie de página se rellena automáticamente', () => {
     String(app.currentYear.textContent),
     String(new Date().getFullYear())
   );
+});
+
+test('la solicitud de tester prepara un correo con la cuenta de Gmail', () => {
+  const app = createBrowserEnvironment();
+  let prevented = false;
+
+  app.testerForm.dispatch('submit', {
+    preventDefault() {
+      prevented = true;
+    },
+  });
+
+  assert.equal(prevented, true);
+  assert.match(app.window.location.href, /^mailto:asunfdezdiez@gmail\.com\?/);
+  assert.match(
+    decodeURIComponent(app.window.location.href),
+    /Cuenta de Gmail para Google Play: persona@gmail\.com/
+  );
+  assert.match(app.testerStatus.textContent, /Revísala y envíala/);
 });
