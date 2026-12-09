@@ -9,6 +9,7 @@ Equilibra es una página web sobre la aplicación Equilibra de bienestar financi
 - Una vista ilustrativa de una aplicación de finanzas personales.
 - Una galería de seis vídeos de demostración de las principales funciones.
 - Un manual de usuario en PDF accesible desde la navegación, el contenido principal y el pie de página.
+- Una sección para descargar el APK de Android o unirse al grupo de Google y acceder a la prueba cerrada en Play.
 - Un resumen financiero interactivo que permite alternar entre el mes actual y el anterior.
 - Datos y gráficos ficticios; no se conectan cuentas ni se guardan movimientos.
 - Páginas públicas de privacidad, cookies y tecnologías similares, y términos y condiciones.

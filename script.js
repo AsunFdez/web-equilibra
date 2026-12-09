@@ -88,27 +88,6 @@ periodButtons.forEach((button) => {
 
 document.querySelector("#current-year").textContent = new Date().getFullYear();
 
-const testerForm = document.querySelector("#tester-request-form");
-const testerEmail = document.querySelector("#tester-email");
-const testerStatus = document.querySelector("#tester-request-status");
-
-if (testerForm && testerEmail && testerStatus) {
-  testerForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    const subject = "Solicitud de acceso a la prueba de Equilibra";
-    const body = [
-      "Quiero solicitar acceso a la prueba de Equilibra en Google Play.",
-      "",
-      `Cuenta de Gmail para Google Play: ${testerEmail.value.trim()}`,
-    ].join("\n");
-    const mailto = `mailto:asunfdezdiez@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-    testerStatus.textContent = "Se abrirá tu aplicación de correo con la solicitud preparada. Revísala y envíala para completar la petición.";
-    window.location.href = mailto;
-  });
-}
-
 if ("IntersectionObserver" in window) {
   document.documentElement.classList.add("js-ready");
   const revealObserver = new IntersectionObserver((entries, observer) => {
