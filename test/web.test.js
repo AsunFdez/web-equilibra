@@ -241,6 +241,12 @@ test('la página contiene sus secciones principales y carga script.js', () => {
 test('la sección de prueba ofrece el APK y el acceso al grupo de Google Play', () => {
   const apkPath = 'assets/APK/app-release.apk';
 
+  assert.match(
+    html,
+    /<h3>Únete al grupo y pruébala<\/h3>[\s\S]*?<h3>Descarga el archivo APK<\/h3>/,
+    'La opción recomendada del grupo debe aparecer antes que la instalación manual'
+  );
+  assert.match(html, /Te recomendamos unirte al grupo de Google/);
   assert.equal(fs.existsSync(path.join(ROOT, apkPath)), true);
   assert.match(
     html,
@@ -251,6 +257,8 @@ test('la sección de prueba ofrece el APK y el acceso al grupo de Google Play', 
   assert.match(html, /Instalar apps desconocidas/);
   assert.match(html, /href="https:\/\/groups\.google\.com\/"[^>]*>Google Groups/);
   assert.match(html, /href="https:\/\/groups\.google\.com\/g\/taura-devs"[^>]*>grupo taura-devs/);
+  assert.match(html, /pulsa el botón «Unirse al grupo», situado en la parte superior derecha/);
+  assert.match(html, /espera unos 10 minutos para que Google Play actualice el permiso de acceso/);
   assert.match(
     html,
     /href="https:\/\/play\.google\.com\/store\/apps\/details\?id=asunfdiez\.com\.equilibra"[^>]*>Equilibra en Google Play/
